@@ -4,8 +4,8 @@ interface AnnouncementBannerProps {
   onHeightChange: (height: number) => void;
 }
 
-// Banner auto-hides after this date/time (local time).
-const EXPIRES_AT = new Date("2026-11-27T00:00:00");
+// Banner auto-hides at midnight Central Time on January 2, 2027.
+const EXPIRES_AT = new Date("2027-01-02T06:00:00Z");
 
 export function AnnouncementBanner({ onHeightChange }: AnnouncementBannerProps) {
   const [visible, setVisible] = useState(() => new Date() < EXPIRES_AT);
@@ -47,7 +47,8 @@ export function AnnouncementBanner({ onHeightChange }: AnnouncementBannerProps) 
     <div ref={ref} className="fixed top-0 w-full z-[60] bg-primary text-black">
       <div className="container mx-auto px-4 md:px-6 py-2.5 flex items-center justify-center gap-3 text-center">
         <p className="font-sans font-bold text-xs sm:text-sm tracking-wide uppercase">
-          We are closed today. Wishing all our guests a Happy Thanksgiving!
+          Holiday Hours: Christmas Eve 10 AM–10 PM · Christmas Day 1 PM–9 PM ·
+          New Year’s Eve 10 AM–10 PM · New Year’s Day 1 PM–10 PM
         </p>
         <button
           onClick={() => setVisible(false)}
